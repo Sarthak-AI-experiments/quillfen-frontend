@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.tsbuildinfo
+.DS_Store
+
+# pnpm v10 scaffolds this build-approval file locally; committing it makes CI
+# treat the repo as an empty workspace and the deploy dies at install
+pnpm-workspace.yaml

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" role="img" aria-label="Acme One">
+  <!-- Placeholder brand mark. Replace with the client's mark (see BRANDING.md). -->
+  <rect x="8" y="8" width="84" height="84" rx="22" fill="#2563eb"/>
+  <rect x="30" y="30" width="40" height="40" rx="10" fill="#bfdbfe"/>
+</svg>

@@ -1,0 +1,113 @@
+name: Deploy CRM Web to S3 + CloudFront
+# Auto-deploy: main -> prod (crm.example.com)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# One deploy at a time, and a newer queued deploy replaces an older queued one —
+# without this, close-together pushes can finish out of order and an older
+# build wins the S3 sync + version.json stamp (users then "refresh" into stale).
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-west-2
+  S3_BUCKET: crm-web-static-us
+  CLOUDFRONT_DISTRIBUTION_ID: <CLOUDFRONT_DISTRIBUTION_ID>
+
+jobs:
+  deploy:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install pnpm
+        run: npm install -g pnpm@9
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+          # Baked into the bundle; VersionWatcher compares it with /version.json
+          # so open tabs pick up a new deploy without anyone hard-refreshing.
+          NEXT_PUBLIC_BUILD_ID: ${{ github.sha }}
+          # Public OAuth client id (safe to commit — it ships in the browser bundle).
+          # Required at build time or the "Sign in with Google" button is
+          # tree-shaken out of the static export.
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+
+      - name: Stamp version.json
+        # Served no-cache with the HTML (root sync below), so a running tab can
+        # ask "is there a newer build?" cheaply.
+        run: |
+          printf '{"build":"%s","deployed_at":"%s"}\n' "${GITHUB_SHA}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > out/version.json
+          cat out/version.json
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy static assets to S3 (immutable cache)
+        # `cp --recursive`, not `sync`, and no --delete:
+        #  - every file the build ships is (re)uploaded, so its LastModified
+        #    means "last shipped by a deploy" — the prune step below relies on it;
+        #  - previous builds' chunks stay, so a tab opened before this deploy
+        #    keeps navigating instead of hitting "Loading chunk … failed".
+        run: |
+          aws s3 cp out/_next/static/ s3://${{ env.S3_BUCKET }}/_next/static/ \
+            --recursive --only-show-errors \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Deploy HTML and other files to S3 (no cache)
+        run: |
+          aws s3 sync out/ s3://${{ env.S3_BUCKET }}/ \
+            --exclude "_next/static/*" \
+            --cache-control "no-cache, no-store, must-revalidate" \
+            --delete
+
+      - name: Prune chunks no build has shipped for 14 days
+        # Deletes _next/static objects that are NOT in this build AND were last
+        # shipped more than 14 days ago. Anything shipped recently is kept so
+        # tabs opened against those builds can finish their session. Safer than
+        # an S3 lifecycle rule, which would also expire long-unchanged chunks the
+        # current build still uses.
+        run: |
+          set -euo pipefail
+          BUCKET="${{ env.S3_BUCKET }}"
+          CUTOFF="$(date -u -d '14 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          (cd out && find _next/static -type f | sort) > current.txt
+          aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "_next/static/" \
+            --query "Contents[?LastModified<'${CUTOFF}'].Key" --output json > old.json
+          jq -r '.[]?' old.json | sort | comm -23 - current.txt > stale.txt
+          COUNT="$(grep -c . stale.txt || true)"
+          echo "current build files: $(wc -l < current.txt | tr -d ' ')"
+          echo "stale chunks (>14d, not in build): ${COUNT}"
+          if [ "${COUNT}" -gt 0 ]; then
+            split -l 1000 stale.txt batch_
+            for f in batch_*; do
+              jq -R -s -c '{Objects: (split("\n") | map(select(length > 0)) | map({Key: .})), Quiet: true}' "$f" > del.json
+              aws s3api delete-objects --bucket "$BUCKET" --delete file://del.json
+            done
+            echo "deleted ${COUNT} stale chunk(s)"
+          fi
+
+      - name: Invalidate CloudFront
+        run: aws cloudfront create-invalidation --distribution-id ${{ env.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/*"

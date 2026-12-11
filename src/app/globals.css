@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand */
+  --color-primary: 79 70 229;        /* indigo-600 */
+  --color-primary-soft: 238 242 255; /* indigo-50  */
+
+  /* Semantic */
+  --color-success: 22 163 74;        /* green-600 */
+  --color-success-soft: 220 252 231;
+  --color-warning: 217 119 6;        /* amber-600 */
+  --color-warning-soft: 254 243 199;
+  --color-danger: 220 38 38;         /* red-600   */
+  --color-danger-soft: 254 226 226;
+  --color-info: 2 132 199;           /* sky-600   */
+  --color-info-soft: 224 242 254;
+
+  /* Neutral */
+  --color-bg: 249 250 251;
+  --color-surface: 255 255 255;
+  --color-surface-2: 249 250 251;   /* gray-50 — the light shell + card wells were gray-50, so light stays pixel-identical */
+  --color-text-faint: 156 163 175; /* gray-400 */
+  --color-border: 229 231 235;
+  --color-text: 17 24 39;
+  --color-text-muted: 107 114 128;
+}
+
+/* Dark theme — same tokens, night values. The class is set on <html> by the
+   ThemeProvider (and by the pre-hydration script in layout.tsx, so there is no
+   white flash). Pages styled through these tokens go dark for free; AntD goes
+   dark via darkAlgorithm; hand-coloured surfaces get swept in Phase 2. */
+html.dark {
+  --color-primary-soft: 49 46 129;      /* indigo-900 */
+  --color-success-soft: 20 83 45;
+  --color-warning-soft: 120 53 15;
+  --color-danger-soft: 127 29 29;
+  --color-info-soft: 12 74 110;
+  --color-bg: 17 19 24;
+  --color-surface: 27 30 37;
+  --color-surface-2: 34 38 46;
+  --color-text-faint: 107 114 128;
+  --color-border: 49 54 64;
+  --color-text: 233 236 240;
+  --color-text-muted: 156 163 175;
+  color-scheme: dark;
+}
+html.dark .skeleton {
+  background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+  background-size: 200% 100%;
+}
+/* Phase-1 safety net: the most common hard-coded light classes get a dark
+   reading through the tokens, so pages not yet swept stay legible. */
+html.dark .bg-white { background-color: rgb(var(--color-surface)); }
+html.dark .bg-gray-50, html.dark .bg-gray-50\/50, html.dark .bg-gray-50\/70, html.dark .bg-gray-50\/80,
+html.dark .bg-gray-50\/95, html.dark .bg-gray-100 { background-color: rgb(var(--color-bg)); }
+html.dark .text-gray-900, html.dark .text-gray-800, html.dark .text-gray-700 { color: rgb(var(--color-text)); }
+html.dark .text-gray-600, html.dark .text-gray-500 { color: rgb(var(--color-text-muted)); }
+html.dark .border-gray-200, html.dark .border-gray-200\/70, html.dark .border-gray-100,
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(var(--color-border)); }
+/* The neutral/slate/zinc/stone families were missed by the first net — a
+   text-neutral-900 number went invisible on the Leave Summary tiles. */
+html.dark .text-neutral-900, html.dark .text-neutral-800, html.dark .text-neutral-700,
+html.dark .text-slate-900, html.dark .text-slate-800, html.dark .text-slate-700,
+html.dark .text-zinc-900, html.dark .text-zinc-800, html.dark .text-stone-900, html.dark .text-stone-800 { color: rgb(var(--color-text)); }
+html.dark .text-neutral-600, html.dark .text-neutral-500, html.dark .text-slate-600, html.dark .text-slate-500,
+html.dark .text-zinc-600, html.dark .text-zinc-500, html.dark .text-stone-500 { color: rgb(var(--color-text-muted)); }
+html.dark .text-neutral-400, html.dark .text-neutral-300, html.dark .text-slate-400, html.dark .text-slate-300 { color: rgb(var(--color-text-faint)); }
+html.dark .bg-neutral-50, html.dark .bg-slate-50, html.dark .bg-zinc-50, html.dark .bg-neutral-100, html.dark .bg-slate-100 { background-color: rgb(var(--color-bg)); }
+html.dark .border-neutral-200, html.dark .border-slate-200, html.dark .border-neutral-100, html.dark .border-slate-100,
+html.dark .border-zinc-200 { border-color: rgb(var(--color-border)); }
+
+html, body, #__next { height: 100%; }
+body {
+  background: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+/* AntD density tweaks — tighter rows everywhere */
+.ant-table-small .ant-table-cell { padding: 8px 12px !important; }
+.ant-table-thead > tr > th {
+  background: rgb(var(--color-bg)) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-text-muted)) !important;
+  text-transform: uppercase;
+}
+.ant-form-item { margin-bottom: 16px; }
+.ant-card-bordered {
+  border-color: rgb(var(--color-border));
+  box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+}
+
+/* Subtle focus ring */
+.ant-btn:focus-visible,
+.ant-input:focus,
+.ant-select-focused .ant-select-selector {
+  box-shadow: 0 0 0 3px rgb(var(--color-primary) / 0.18) !important;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+
+/* Rendered contract previews (Vendors → Agreement Templates).
+   mammoth emits semantic HTML from the .docx; this makes it read like the
+   printed document rather than a web page — serif body, justified text,
+   real heading hierarchy, and clause numbering that mirrors Word's. */
+.doc-preview {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #1a1a1a;
+  text-align: justify;
+}
+.doc-preview h1 {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 1.6em;
+}
+.doc-preview h2 {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  margin: 1.6em 0 0.5em;
+}
+.doc-preview h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  margin: 1.2em 0 0.4em;
+}
+.doc-preview p { margin: 0 0 0.85em; }
+/* Word's clause numbering is decimal and nests; mirror that rather than
+   letting the browser default to 1./a./i. */
+.doc-preview ol { counter-reset: item; padding-left: 0; margin: 0 0 0.85em; }
+.doc-preview ol > li {
+  display: block;
+  position: relative;
+  padding-left: 2.4em;
+  margin-bottom: 0.6em;
+}
+.doc-preview ol > li::before {
+  counter-increment: item;
+  content: counters(item, ".") ".";
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+}
+.doc-preview ol ol { margin-top: 0.6em; }
+.doc-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 12.5px;
+  text-align: left;
+}
+.doc-preview td, .doc-preview th {
+  border: 1px solid #c8c8c8;
+  padding: 6px 9px;
+  vertical-align: top;
+}
+.doc-preview strong { font-weight: 700; }
+
+/* ── Dark: the last details the class sweep can't reach ─────────────────── */
+
+/* A rendered contract stays a sheet of paper on a dark desk — inverting a
+   legal document is worse than showing it as it prints. */
+html.dark .doc-preview {
+  background: #fff;
+  color: #1a1a1a;
+  padding: 24px 28px;
+  border-radius: 8px;
+}
+
+/* driver.js walkthrough popovers ship light-only. */
+html.dark .driver-popover {
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-text));
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgb(var(--color-border));
+}
+html.dark .driver-popover-title { color: rgb(var(--color-text)); }
+html.dark .driver-popover-description,
+html.dark .driver-popover-progress-text { color: rgb(var(--color-text-muted)); }
+html.dark .driver-popover-close-btn { color: rgb(var(--color-text-faint)); }
+html.dark .driver-popover-close-btn:hover { color: rgb(var(--color-text)); }
+html.dark .driver-popover-footer button {
+  background-color: rgb(var(--color-surface-2));
+  color: rgb(var(--color-text));
+  border-color: rgb(var(--color-border));
+  text-shadow: none;
+}
+html.dark .driver-popover-footer button:hover { background-color: rgb(var(--color-bg)); }
+html.dark .driver-popover-arrow { border-color: rgb(var(--color-surface)); }
+html.dark .driver-popover-arrow-side-left { border-right-color: transparent; border-bottom-color: transparent; border-top-color: transparent; }
+html.dark .driver-popover-arrow-side-right { border-left-color: transparent; border-bottom-color: transparent; border-top-color: transparent; }
+html.dark .driver-popover-arrow-side-top { border-right-color: transparent; border-bottom-color: transparent; border-left-color: transparent; }
+html.dark .driver-popover-arrow-side-bottom { border-left-color: transparent; border-top-color: transparent; border-right-color: transparent; }
+
+/* Print is always light: nobody wants a dark sheet out of the printer. */
+@media print {
+  html.dark {
+    --color-bg: 249 250 251;
+    --color-surface: 255 255 255;
+    --color-surface-2: 249 250 251;
+    --color-text: 17 24 39;
+    --color-text-muted: 75 85 99;
+    --color-text-faint: 156 163 175;
+    --color-border: 229 231 235;
+    color-scheme: light;
+  }
+}
+
+/* A table that is still fetching shows its spinner alone — antd otherwise prints
+   the blurred "No data" placeholder underneath it (loaders audit, 2026-09-18). */
+.ant-spin-nested-loading .ant-spin-blur .ant-table-placeholder .ant-empty { visibility: hidden; }

@@ -1,0 +1,187 @@
+<!doctype html>
+<!--
+  Acme One — app privacy policy. Published at
+  https://one.example.com/privacy (Google Play and the App Store both
+  require a public web page: no login, no PDF). Served as a static file from
+  public/, outside the Next.js app, so it needs no sign-in.
+
+  Written from what the app actually does on 2026-10-21 (branch geofencing):
+  no analytics, crash reporting or advertising SDKs; location only for
+  workplace attendance, only with consent. If the app starts sending data
+  anywhere new, this page must change with it.
+
+  Placeholders resolved 2026-10-21: hosting, retention, address and contact
+  email confirmed by management; the effective date is the publication date.
+  2026-11-23: added "Deleting your account and data" (#delete-account, the
+  Google Play account-deletion URL); 30-day period and contact@ mailbox
+  approved by management.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme One — Privacy Policy</title>
+<style>
+  :root { --text: #1d2433; --muted: #5b6475; --rule: #e3e6ec; --bg: #ffffff; --accent: #1f5fd1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #e7eaf0; --muted: #a3abb9; --rule: #2c3240; --bg: #12151c; --accent: #7aa7ff; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  p.meta { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Acme One — Privacy Policy</h1>
+<p class="meta">Effective 23 November 2026</p>
+
+<p>Acme One is the mobile app for the Acme CRM, provided by Acme Software
+Pvt. Ltd. (“Acme”, “we”) for the people who work with Acme. This policy
+explains what the app collects, why, who it is shared with and the choices you
+have. It applies to the Acme One app on Android and iOS. The Acme website
+has its own policy.</p>
+
+<p>The app is for existing Acme CRM users. Accounts are created and managed
+by Acme, not in the app, and the app does not show advertising.</p>
+
+<h2>What the app collects</h2>
+<table>
+  <tr><th>Data</th><th>What and why</th></tr>
+  <tr><td>Account</td>
+      <td>Your work email and password when you sign in, and the session tokens
+      the CRM returns. Used only to sign you in. Tokens are kept in the
+      device’s secure storage (Android Keystore / iOS Keychain).</td></tr>
+  <tr><td>Work data</td>
+      <td>What you view or enter in the CRM through the app: timesheets,
+      leave, approvals, tasks, meetings, leads, requirements, candidates,
+      resumes and other files you choose to upload. It is sent to the Acme
+      CRM, the same as when you use the CRM on the web.</td></tr>
+  <tr><td>Location<br>(Android, optional)</td>
+      <td>Only if you turn on <strong>location attendance</strong>. See the
+      next section.</td></tr>
+  <tr><td>Device and app details</td>
+      <td>A random identifier created when the app is installed (not your
+      phone’s hardware ID or advertising ID), the app version, and whether the
+      phone reported a simulated (“mock”) location. Sent with attendance
+      reports so they can be told apart and checked.</td></tr>
+</table>
+<p>The app does <strong>not</strong> use analytics, crash reporting or
+advertising services, and does not read your contacts, photos, messages or
+call log. Files are only read when you pick them yourself.</p>
+
+<h2>Location attendance</h2>
+<p>Location attendance notes when you arrive at and leave your assigned
+workplace, so that your attendance record shows it. It is
+<strong>off until you turn it on</strong>, after a notice in the app that
+explains it, and you can turn it off at any time in the app.</p>
+<ul>
+  <li><strong>What is used:</strong> single location readings, never a
+  continuous trail. The phone takes one when Android reports that you crossed
+  your workplace boundary, about every 45 minutes, when you open the app, and
+  when you tap “Check my location”.</li>
+  <li><strong>Why “Allow all the time”:</strong> so arrivals and departures
+  are noticed while the app is closed. The app does not use a persistent
+  tracking service.</li>
+  <li><strong>What is sent:</strong> the reading (latitude, longitude and its
+  accuracy) and its time, to the Acme CRM. The CRM uses it to decide whether
+  you are inside or outside your workplace and then
+  <strong>discards the coordinates</strong>. What it keeps is: inside or
+  outside, arrival and departure times, the reading’s accuracy, and whether it
+  was a simulated location.</li>
+  <li><strong>On the phone:</strong> if there is no connection, readings wait
+  on the device until they can be sent, for up to 30 days, and are deleted
+  once sent. Turning location attendance off deletes any that have not been
+  sent yet.</li>
+  <li><strong>When location is unavailable</strong> (permission refused,
+  location switched off, no reading), the app reports only the reason, so your
+  record shows “unknown” rather than an out-of-date position.</li>
+  <li><strong>What it is not used for:</strong> location is never used to block
+  you from anything, to mark anyone absent on its own, or for advertising.</li>
+</ul>
+<p>Location attendance is not available on iOS. The iOS app does not use your
+location.</p>
+
+<h2>Who the data is shared with</h2>
+<p>We do not sell your data, and we do not share it for advertising.</p>
+<ul>
+  <li><strong>Acme CRM:</strong> all the data above goes to Acme’s own CRM
+  servers, hosted on Amazon Web Services (AWS) in the United States, and
+  is available to the people in Acme your role already lets see it, for
+  example your manager or HR for timesheets, leave and attendance.</li>
+  <li><strong>Map tiles:</strong> when you open a map, the app downloads map
+  images from OpenFreeMap (street view) and Esri (satellite view). Like any
+  website, those servers see your device’s IP address and which map area is
+  being loaded. Your location reading is not sent to them.</li>
+  <li><strong>Google sign-in</strong>, where it is offered: if you choose
+  “Sign in with Google”, Google handles that sign-in under
+  <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</li>
+  <li><strong>When the law requires it</strong>, or to protect the rights and
+  safety of Acme, its people or the public.</li>
+</ul>
+
+<h2>Security</h2>
+<p>All traffic between the app and the CRM is encrypted (HTTPS). Sign-in
+tokens are kept in the device’s secure storage, and signing out removes them
+from the phone.</p>
+
+<h2>How long data is kept</h2>
+<p>The individual arrival and departure records from location attendance,
+with their accuracy and simulated-location flag, are deleted after 13 months.
+The daily summary built from them (first arrival, last departure, time
+inside) stays part of your attendance record. Work data and attendance records
+are kept for as long as Acme’s records policy requires. Location coordinates
+are not kept by the CRM at all (see above).</p>
+
+<h2>Your choices and rights</h2>
+<ul>
+  <li>Turn location attendance on or off in the app, or withdraw the location
+  permission in your phone’s settings, at any time. Your attendance can still
+  be recorded the way it always has been.</li>
+  <li>Sign out to remove your session from the phone. Uninstalling the app
+  removes everything it stored on the phone.</li>
+  <li>To see, correct or delete the data held about you, or to ask a
+  question, contact us below. Because accounts belong to Acme’s CRM,
+  deleting your account is handled by Acme rather than in the app (see
+  <a href="#delete-account">Deleting your account and data</a>).</li>
+</ul>
+
+<h2 id="delete-account">Deleting your account and data</h2>
+<p>Acme One accounts are Acme CRM accounts, created by Acme for the
+people who work with it. They cannot be created in the app, so they are
+deleted the same way they are made.</p>
+<ol>
+  <li>Email <a href="mailto:contact@example.com?subject=Acme%20One%20account%20deletion">contact@example.com</a>
+  from your work email, with the subject “Acme One account deletion”.</li>
+  <li>We confirm the request, then delete or anonymise your account and the
+  personal data linked to it within 30 days, except records we must keep by
+  law, such as payroll and tax records, which are kept only for as long as the
+  law requires.</li>
+  <li>To remove only the app’s data from your phone, sign out and uninstall
+  the app. That deletes everything it stored on the device.</li>
+</ol>
+<p>To delete only your location attendance history, without closing your
+account, ask in the same email.</p>
+
+<h2>Children</h2>
+<p>The app is for working professionals and is not directed at children under
+18.</p>
+
+<h2>Changes</h2>
+<p>If the app’s handling of data changes, we will update this page and its
+effective date before the new version is released.</p>
+
+<h2>Contact</h2>
+<p>Acme Software Pvt. Ltd.<br>
+Corporate office address, City, State - 000000<br>
+Email: <a href="mailto:contact@example.com">contact@example.com</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* The template editor's writing surface.
+   `.doc-preview` (globals.css) already makes rendered output read like the
+   printed contract; this layers the editing affordances on top of it without
+   changing how the document itself looks. */
+
+.tpl-edit .tpl-row {
+  position: relative;
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin: 0 -4px;
+  transition: background-color 0.12s;
+}
+.tpl-edit .tpl-row:hover { background: rgba(0, 0, 0, 0.025); }
+.tpl-edit .tpl-row.is-active { background: rgba(79, 70, 229, 0.06); }
+
+/* Clause numbers Word renders from its numbering definition. Shown, not
+   editable — typing one in would give the document two competing numbers. */
+.tpl-edit .tpl-row.is-clause { padding-left: 2.4em; }
+.tpl-edit .tpl-num {
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  font-weight: 600;
+  color: #6b7280;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.tpl-edit .tpl-body { outline: none; }
+.tpl-edit .tpl-body .ProseMirror { outline: none; white-space: pre-wrap; }
+.tpl-edit .tpl-body p { margin: 0 0 0.85em; }
+
+/* Headings keep the preview's hierarchy while being edited. */
+.tpl-edit .tpl-as-h1 p {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 0 0 1.6em;
+}
+.tpl-edit .tpl-as-h2 p {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  margin: 1.6em 0 0.5em;
+}
+
+/* A placeholder reads as one object because it is one — it selects, moves and
+   deletes whole, and cannot be split into a token the server can't parse. */
+.tpl-token {
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #c7d2fe;
+  border-radius: 3px;
+  padding: 0 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+  white-space: nowrap;
+  cursor: default;
+}
+.tpl-token.ProseMirror-selectednode {
+  background: #c7d2fe;
+  border-color: #6366f1;
+}
+
+.tpl-edit .tpl-cell { outline: none; min-height: 1.2em; }
+.tpl-edit .tpl-cell:focus { background: rgba(79, 70, 229, 0.06); }
+
+/* Add/delete sit in the page margin and stay out of the way until wanted —
+   a contract should read as a contract, not as a row of controls. */
+.tpl-edit .tpl-actions {
+  position: absolute;
+  top: 0;
+  right: -3.6rem;
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.tpl-edit .tpl-row:hover .tpl-actions,
+.tpl-edit .tpl-row.is-active .tpl-actions,
+.tpl-edit .tpl-actions:focus-within { opacity: 1; }
+
+.tpl-edit .tpl-act {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.12s, color 0.12s;
+}
+.tpl-edit .tpl-act:hover { background: #eef2ff; color: #4338ca; }
+.tpl-edit .tpl-act-danger:hover { background: #fef2f2; color: #dc2626; }
+.tpl-edit .tpl-act:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 1px;
+  opacity: 1;
+}
+
+/* A .docx keeps blank paragraphs as the spacing between clauses. They are
+   invisible on the page, which made them easy to click by mistake — a clause
+   added after one inherited "not numbered" and came out unnumbered. Give them
+   a faint presence so it is clear what row you are on. */
+.tpl-edit .tpl-row.is-spacer {
+  min-height: 1.1em;
+  border-left: 2px solid transparent;
+}
+.tpl-edit .tpl-row.is-spacer:hover {
+  border-left-color: #e5e7eb;
+  background: rgba(0, 0, 0, 0.015);
+}
+.tpl-edit .tpl-row.is-spacer::after {
+  content: "blank line";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  font-size: 10px;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  color: #d1d5db;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+.tpl-edit .tpl-row.is-spacer:hover::after { opacity: 1; }
+
+/* An added clause is empty until typed into; show where the caret went. */
+.tpl-edit .tpl-body .ProseMirror p.is-editor-empty:first-child::before {
+  content: "New clause — start typing";
+  color: #c4c9d4;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Dark twins for the template editor's chrome. */
+html.dark .tpl-edit .tpl-row:hover { background: rgba(255, 255, 255, 0.035); }
+html.dark .tpl-edit .tpl-row.is-active,
+html.dark .tpl-edit .tpl-cell:focus { background: rgba(129, 140, 248, 0.12); }
+html.dark .tpl-token { background: rgba(99, 102, 241, 0.18); color: #c7d2fe; border-color: rgba(129, 140, 248, 0.45); }
+html.dark .tpl-edit .tpl-act:hover { background: rgba(99, 102, 241, 0.18); color: #c7d2fe; }
+html.dark .tpl-edit .tpl-act-danger:hover { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+html.dark .tpl-edit .tpl-row.is-spacer:hover { border-left-color: rgb(var(--color-border)); background: rgba(255, 255, 255, 0.02); }
