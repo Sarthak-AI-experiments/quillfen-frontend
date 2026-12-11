@@ -3,7 +3,7 @@
 /**
  * Tour for the new Calendar tab on /admin/attendance/team.
  *
- * This solves the long-running "Nikita applied a leave but I can't see it"
+ * This solves the long-running "my colleague applied a leave but I can't see it"
  * problem — the legacy table view only surfaced approved leaves. The new
  * calendar shows pending ones in amber and approved ones in green, so a
  * manager spots everything in one glance and can approve inline.

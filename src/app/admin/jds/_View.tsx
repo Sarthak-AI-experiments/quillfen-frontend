@@ -287,7 +287,7 @@ function JdsPageInner() {
 
   return (
     <div className={PAGE_SHELL}>
-      {/* No page H1 (Satish, 2026-08-27): the header pill already names the
+      {/* No page H1 (2026-08-27): the header pill already names the
           page. New JD moved onto the filter row — creation sits with the
           controls that set up what you're looking at. */}
       <Card className="mb-3" size="small">
@@ -480,7 +480,7 @@ function JdsPageInner() {
               </Button>
             </Tooltip>
             {/* Close is the real negative action; Hold is the least-used
-                option and sits last (Satish, 2026-08-27). */}
+                option and sits last (2026-08-27). */}
             <Popconfirm
               title={`Close ${cancellable.length === 1 ? "this requirement" : `${cancellable.length} requirements`}?`}
               description="They move to Closed; any can be reopened from its drawer."
@@ -520,7 +520,7 @@ function JdsPageInner() {
           }}
           dataSource={displayRows}
           // Expand a row for the facts and actions you'd otherwise open the
-          // drawer for — floating to vendors especially (Satish, 2026-08-28).
+          // drawer for — floating to vendors especially (2026-08-28).
           expandable={{
             expandedRowKeys: expandedRows,
             onExpandedRowsChange: (keys) => setExpandedRows(keys as string[]),
@@ -657,7 +657,7 @@ function JdsPageInner() {
             {
               title: "Updated", dataIndex: "updated_at", width: 176,
               sorter: (a, b) => (a.updated_at || "").localeCompare(b.updated_at || ""),
-              // Default = most recently WORKED first (Satish, 2026-08-27).
+              // Default = most recently WORKED first (2026-08-27).
               // Since profile attaches/selections now bump updated_at
               // (AUT-17), today's activity — new JD, touch, or profile —
               // always rises to the top. The analyser picker matches.
@@ -754,7 +754,7 @@ function JdForm({ jd, onSaved, onCancel }: {
     staleTime: 5 * 60_000,
   });
   // Names only, from an endpoint every employee may call: recruiters hold no
-  // `companies` grant at all (Satish, 2026-09-16 — no Sales section for HR),
+  // `companies` grant at all (2026-09-16 — no Sales section for HR),
   // yet they pick the client on every requirement.
   const { data: companies } = useQuery({
     queryKey: ["companies-clients"], queryFn: () =>
@@ -1114,7 +1114,7 @@ function JdDrawer({ id, onClose, onChanged }: {
             </Button>
           )}
           {/* Close is the real negative action; Hold is least-used and sits
-              last (Satish, 2026-08-27). Close gets one beat of confirm. */}
+              last (2026-08-27). Close gets one beat of confirm. */}
           <Dropdown
             menu={{
               items: [
@@ -1312,7 +1312,7 @@ function JdDrawer({ id, onClose, onChanged }: {
           )}
 
           {/* Interviews + Discussion removed from the drawer — the team doesn't
-              use them on requirements (Satish, 2026-08-27). Interviews still
+              use them on requirements (2026-08-27). Interviews still
               live under Candidates → Interviews; JdInterviews/CommentThread
               stay importable if this comes back. */}
 
@@ -1380,7 +1380,7 @@ function SubmissionsBlock({
     try {
       // The candidate row is silent plumbing — a recruiter attaches a
       // screened profile (name + contact + resume), nothing more.
-      // Candidates/Bench stay out of the JD flow (Satish, 2026-08-27).
+      // Candidates/Bench stay out of the JD flow (2026-08-27).
       const row = await api.post<Candidate>("/candidates", {
         full_name: name,
         primary_email: profEmail.trim() || undefined,
@@ -1545,7 +1545,7 @@ function SubmissionsBlock({
       {adding && (
         <Card size="small">
           <Form layout="vertical" className="[&_.ant-form-item]:mb-3">
-            {/* Upload-first (Satish, 2026-08-27): the resume leads, and the
+            {/* Upload-first (2026-08-27): the resume leads, and the
                 backend text extractor prefills name/email/phone — recruiters
                 confirm instead of typing. Prefill only fills empty fields. */}
             <Form.Item label="Resume" className="!mb-2">
@@ -1630,7 +1630,7 @@ function SubmissionsBlock({
           secondaryAction={{ label: "Add manually", onClick: () => setAdding(true) }}
         />
       ) : (() => {
-        // Two states only (Satish's call, 2026-08-27): everything before the
+        // Two states only (2026-08-27): everything before the
         // client's decision reads "In process"; "Client selected" fills a
         // position. The actor is in the name because plain "Selected" was
         // read as "choose this row" and produced false fills.
@@ -1728,7 +1728,7 @@ function SubmissionsBlock({
                 >
                   <Button size="small" onClick={(e) => e.stopPropagation()}>Mark client selected</Button>
                 </Popconfirm>
-                {/* Edit outranks Remove (Satish, 2026-08-27): fixing contact
+                {/* Edit outranks Remove (2026-08-27): fixing contact
                     details is routine; removal lives in the expanded panel. */}
                 <Button size="small" type="text" className="!text-ink-3" onClick={(e) => { e.stopPropagation(); startEdit(r); }}>Edit</Button>
               </>

@@ -5,10 +5,10 @@
  *  The first version was a client table with checkboxes and a bulk toolbar.
  *  It read as broken (every control disabled until you selected rows) and
  *  repeated "House template" on every unmapped row — noise on a non-decision.
- *  Satish: "the interface is so much confusing".
+ *  Product owner: "the interface is so much confusing".
  *
- *  This matches how the mapping is actually thought about: "NSS covers
- *  Persistent and Nice", not "Persistent — what template?". One card per
+ *  This matches how the mapping is actually thought about: "this template covers
+ *  Initech and Globex", not "Initech — what template?". One card per
  *  template, its clients as removable chips, one picker to add more. The
  *  unmapped majority is a single quiet line, stated once. */
 import { useMemo, useState } from "react";

@@ -321,7 +321,7 @@ function ShareDetail({ share }: { share: VendorShare }) {
 
 /** The float flow on its own. VendorShareBlock renders it below the share
  *  list; the requirements-row expander opens it directly, so there is never a
- *  modal inside a modal (Satish, 2026-08-28). */
+ *  modal inside a modal (2026-08-28). */
 export function ComposeModal({
   open, jd, budget = null, budgetCurrency = null, onClose, onSent,
 }: {
@@ -452,7 +452,7 @@ export function ComposeModal({
           ) : (
             <>
             {/* At 20+ vendors an alphabetical wall of cards is unusable:
-                search, select-all and a compact row (Satish, 2026-08-28). */}
+                search, select-all and a compact row (2026-08-28). */}
             <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Input.Search
                 allowClear placeholder="Search vendor" style={{ width: 220 }}

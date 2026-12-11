@@ -3,10 +3,10 @@
 /**
  * AI Screener — recruiter home.
  *
- * Rebuilt on the app theme (Satish, 2026-08-29): the same antd components and
+ * Rebuilt on the app theme (2026-08-29): the same antd components and
  * shared kit as every other admin page.
  *
- * Round-3 list (Satish, 2026-09-02, previewed three times before code): the
+ * Round-3 list (2026-09-02, previewed three times before code): the
  * row carries what HR used to scroll the report for — verdict + JD fit,
  * communication, trust — in a two-line row with one shared grammar (headline
  * number, then small key/value pairs). Heavy detail lives on hover, not in the
@@ -105,10 +105,10 @@ const SIGNAL_SHORT: Record<string, string> = {
   tab_blur: "tab", fullscreen_exit: "fullscreen", second_display: "2nd screen", phone: "phone",
 };
 
-/* ── plain words (Simple view — the default for everyone, Satish 2026-09-02) ── */
+/* ── plain words (Simple view — the default for everyone, 2026-09-02) ── */
 type Mode = "simple" | "detailed";
 const MODE_KEY = "screener-list-mode";
-const FILTER_KEY = "screener-list-filter";   // last facet, per person (Satish 2026-09-16)
+const FILTER_KEY = "screener-list-filter";   // last facet, per person (2026-09-16)
 const SIMPLE_TAB: Record<string, string> = {
   all: "All", invited: "Waiting", in_progress: "Live",
   to_decide: "Your decision", decided: "Decided", inconclusive: "Too short",

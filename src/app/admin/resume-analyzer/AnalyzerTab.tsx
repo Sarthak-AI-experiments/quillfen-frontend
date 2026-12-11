@@ -833,7 +833,7 @@ export function AnalyzerTab({ linkJdId }: { linkJdId?: string } = {}) {
           </Step>
 
           {/* Step 3 — auto-selected from the linked requirement's client
-              (Satish, 2026-08-27). Still a Select: a default, not a lock. */}
+              (2026-08-27). Still a Select: a default, not a lock. */}
           <Step
             number={3}
             title="Template"

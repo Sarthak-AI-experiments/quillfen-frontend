@@ -203,7 +203,7 @@ export function InvitePersonDrawer({ open, onClose, onCreated, managers }: Props
             label="Full name"
             rules={[{ required: true, message: "Name is required" }]}
           >
-            <Input placeholder="Nikita Sharma" />
+            <Input placeholder="Pooja Nair" />
           </Form.Item>
           <Form.Item
             name="email"

@@ -5,7 +5,7 @@
  * Decouples the user from holding the analyser tab open: auto-polls every 20s
  * while anything is queued/running (and stops once everything settles), plus
  * refetch on window focus. No manual Refresh button — it was a no-op in every
- * case the poller already covers (Satish, 2026-08-28). */
+ * case the poller already covers (2026-08-28). */
 import { useEffect, useMemo, useState } from "react";
 import { App, Button, Input, Segmented, Tooltip } from "antd";
 import {

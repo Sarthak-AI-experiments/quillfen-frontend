@@ -40,8 +40,8 @@ function buildForest(rows: PersonListItem[]): { roots: Node[]; unplaced: PersonL
     else unplaced.push(n.p);
   }
   // One number decides the order: total reportees, with dotted lines counted
-  // as reportees (Satish, 2026-09-02). Sarthak's 13 outranks Yash's 5 + 4
-  // dotted; Ravi's 3 dotted still place him ahead of pure ICs.
+  // as reportees (2026-09-02). 13 direct outranks 5 direct + 4
+  // dotted; 3 dotted still places a person ahead of pure ICs.
   const dotted = new Map<string, number>();
   for (const r of rows) {
     if (r.secondary_manager_id && r.secondary_manager_id !== r.manager_id) {

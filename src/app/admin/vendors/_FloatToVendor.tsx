@@ -344,7 +344,7 @@ export function FloatToVendorModal({
       )}
     </Modal>
     {/* Sibling, not a child of the Modal body — same ruling as the JD-side
-        composer: never a modal inside a modal (Satish, 2026-08-28). */}
+        composer: never a modal inside a modal (2026-08-28). */}
           <PreviewModal
             open={!!preview}
             jdId={preview?.jd_id || ""}

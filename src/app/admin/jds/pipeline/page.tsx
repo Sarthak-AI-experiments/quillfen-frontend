@@ -193,7 +193,7 @@ function PipelineInner() {
 
   return (
     <div>
-      {/* No PageHeader (Satish, 2026-08-27): the header pill names the page and
+      {/* No PageHeader (2026-08-27): the header pill names the page and
           the KPI strip says what it holds — the H1 + tagline were duplication. */}
       <div className={PAGE_SHELL + " space-y-4"}>
         {/* KPI strip — the shared kit tile, so these numbers match the ones on
@@ -205,7 +205,7 @@ function PipelineInner() {
           <KPITile label="Selection rate" value={`${rate}%`} accent="neutral" loading={isLoading} />
         </div>
 
-        {/* The tab row had a full width of dead space (Satish, 2026-08-27) —
+        {/* The tab row had a full width of dead space (2026-08-27) —
             the recruiter filter and the closures month picker ride its right
             edge instead of taking a row of their own. */}
         {isTeam && (

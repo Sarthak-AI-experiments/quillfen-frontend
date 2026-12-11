@@ -379,7 +379,7 @@ function NewDeploymentModal({ open, hasFinancial, onClose, onDone }: {
         <div className="grid grid-cols-2 gap-x-3">
           <Form.Item name="client" label="Client" rules={[{ required: true, whitespace: true, message: "Which client is billed?" }]}
             extra={clientId ? undefined : "An unknown name creates the client."}>
-            <AutoComplete placeholder="Persistent, Nice Software…"
+            <AutoComplete placeholder="Initech, Globex…"
               onSelect={(_, opt) => setClientId((opt as { id?: string }).id || null)}
               onChange={(val) => {
                 const hit = (clients.data || []).find((c) => c.name.toLowerCase() === String(val || "").trim().toLowerCase());

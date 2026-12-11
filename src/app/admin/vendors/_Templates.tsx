@@ -2,7 +2,7 @@
 
 /** The blank NDA / MSA / SOW everything else is generated from.
  *
- *  Lives under Vendors rather than Settings (Satish, 2026-08-29): these are
+ *  Lives under Vendors rather than Settings (2026-08-29): these are
  *  vendor documents, and the house rule is that module config sits on its
  *  module — the same reason Onboarding Templates sits under People.
  *

@@ -166,7 +166,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     // Vendors sections. Agreement Templates is org-wide config that a
     // recruiter rarely touches, so it sits as a pill rather than competing
     // with Directory/Deployments for tab space.
-    // Vendors' own family only. Deployments is a standalone page (Satish,
+    // Vendors' own family only. Deployments is a standalone page (
     // 2026-08-30: its header must not carry vendor/agreement pills) — no pill
     // group, the sidebar item names it.
     { paths: ["/admin/vendors"], items: [
@@ -239,7 +239,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     // Projects live as quick links in the top header; `also` keeps this
     // item highlighted on the Projects page too.
     {
-      // One section, three items (Satish, 2026-08-30): the two modules, plus
+      // One section, three items (2026-08-30): the two modules, plus
       // Review for what belongs to BOTH — Approvals (leave + timesheet queue)
       // and the Month Grid (derived from timesheet notes AND leave requests).
       // Each module keeps its own pages under its own item.
@@ -271,7 +271,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         // live under settings; the header group links the two.
         { href: "/admin/offers",          label: "Offers",          icon: <FileDoneOutlined />,    module: "offers" },
         // Vendors are a SOURCING channel for requirements, not a sales account
-        // (Satish, 2026-08-28) — moved out of Sales/Companies into Talent.
+        // (2026-08-28) — moved out of Sales/Companies into Talent.
         { href: "/admin/vendors",         label: "Vendors",         icon: <ShopOutlined />,      module: "vendors" },
         // Who is running where, and what ends soon — deployments are born
         // here (a profile gets selected), so the page lives here too.

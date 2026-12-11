@@ -3,7 +3,7 @@
 /**
  * AI Screener — interview report.
  *
- * Round-2 page (Satish, 2026-09-02, previewed before code): the header card IS
+ * Round-2 page (2026-09-02, previewed before code): the header card IS
  * the overview — decide there (Proceed / Hold / Reject → note → file), four
  * metric tiles, summary, strengths · concerns · competencies. Below it is
  * evidence: one "Ask next" list (JD gaps + AI probes merged), JD fit rows that
@@ -126,7 +126,7 @@ interface MediaChunk { id: string; kind: string; chunk_seq: number; url: string;
 
 const AI_WORD: Record<string, string> = { proceed: "move forward", hold: "second look", reject: "not now", inconclusive: "too short to judge" };
 const ID_TAG: Record<string, { color?: string; label: string }> = {
-  // Sentences, not codes: what happened and what to do about it (Satish 2026-09-16).
+  // Sentences, not codes: what happened and what to do about it (2026-09-16).
   verified:     { color: "green",  label: "Identity verified — the person on camera matched the photo on file" },
   mismatch:     { color: "red",    label: "Identity not confirmed — the photo on file did not match the person on camera; review the check-in and the flagged frames" },
   no_reference: { color: "blue",   label: "Identity tracked from the check-in photo — every frame was compared against it; a mismatch would show below as \"different person\"" },
@@ -303,7 +303,7 @@ function DetailInner() {
 
   return (
     <>
-      {/* One line instead of breadcrumb + H1 + subtitle (Satish 2026-09-03):
+      {/* One line instead of breadcrumb + H1 + subtitle (2026-09-03):
           the nav names the page; the candidate's name is the real title. */}
       <div className="px-4 md:px-6 pt-3 max-w-[1240px] mx-auto">
         <div className="flex items-baseline gap-2 h-9 text-[12.5px] text-ink-2 border-b border-line">
@@ -704,7 +704,7 @@ function DetailInner() {
 }
 
 /* ── sticky rail ─────────────────────────────────────────────────────────── */
-/** Section labels only — the numbers were noise next to the words (Satish 2026-09-03). */
+/** Section labels only — the numbers were noise next to the words (2026-09-03). */
 function Rail({ items }: { items: { id: string; label: string; n?: ReactNode }[] }) {
   const [active, setActive] = useState(items[0]?.id);
   useEffect(() => {

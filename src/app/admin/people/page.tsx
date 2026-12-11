@@ -240,7 +240,7 @@ export default function PeoplePage() {
                 title: "Stage",
                 key: "stage",
                 width: 130,
-                // Restored per Satish (2026-08-31): the stage tag stays on
+                // Restored per the product owner (2026-08-31): the stage tag stays on
                 // every row — HR reads this column as the person's state.
                 render: (_, r) => (
                   <Tag color={STAGE_COLOURS[r.lifecycle_stage] ?? "default"}>

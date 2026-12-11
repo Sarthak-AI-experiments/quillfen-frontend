@@ -5,7 +5,7 @@
  * things: review/edit the plan before the candidate joins, resend or cancel,
  * and for a finished interview read the verdict AND decide.
  *
- * Round-3 drawer (Satish 2026-09-16, "apply all the suggested points"):
+ * Round-3 drawer (2026-09-16, "apply all the suggested points"):
  *  - one headline sentence in Simple words above the tiles; every tile shows
  *    a word first and its number second, so five scales stop competing;
  *  - the AI's suggestion sits in the header next to the human's buttons;

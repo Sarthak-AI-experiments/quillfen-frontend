@@ -8,7 +8,7 @@
  * background band. Clicking a pending leave opens an inline approve/reject
  * popover for managers — same backend endpoints as the table view.
  *
- * The point of this component: the user complained that "Nikita applied a
+ * The point of this component: the user complained that "my colleague applied a
  * leave, it isn't visible". The backing endpoint returns pending + approved
  * by default so applied-but-not-yet-approved leaves appear immediately.
  */

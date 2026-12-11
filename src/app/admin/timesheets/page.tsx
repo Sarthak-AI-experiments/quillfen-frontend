@@ -823,7 +823,7 @@ function TimesheetInner() {
   return (
     <div>
       <div className="p-4 md:p-6 max-w-[1400px] mx-auto">
-        {/* No page H1 (Satish, 2026-08-28): the header pill names the page.
+        {/* No page H1 (2026-08-28): the header pill names the page.
             The view switcher and the week picker both answer "which period am
             I looking at", so they share one full-width row above the grid. */}
         <div className="mb-4 flex items-center gap-2 flex-wrap">

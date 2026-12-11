@@ -397,7 +397,7 @@ export default function LeadsSheet() {
 
   // Stable identity: a fresh {} every render sat in the columns useMemo deps,
   // so ag-grid rebuilt its column model continuously — the pinned viewport
-  // collapsed until a click forced a settle (Satish: "when I click on
+  // collapsed until a click forced a settle (Product owner: "when I click on
   // checkbox its pinned").
   const ownersJson = JSON.stringify(data?.owners ?? {});
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -427,7 +427,7 @@ export default function LeadsSheet() {
     return all.filter((r) => !pinnedIds.has(r.id));
   }, [data?.rows, tab, me?.id, quick, q, today, pinnedRows]);
   // The pinned strip obeys the same tab filter as the body: a draft made
-  // under My leads must not ride along onto a colleague's tab (Satish, 2026-09-05).
+  // under My leads must not ride along onto a colleague's tab (2026-09-05).
   const visiblePinned = useMemo(() => pinnedRows.filter((r) =>
     tab === "all" ? true : tab === "mine" ? r.owner_id === me?.id : r.owner_id === tab), [pinnedRows, tab, me?.id]);
   const dueCount = useMemo(

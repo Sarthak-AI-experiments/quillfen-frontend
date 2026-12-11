@@ -8,7 +8,7 @@
  *  one blanket banner — telling someone about the MSA before they have an NDA
  *  is noise.
  *
- *  It warns, it never blocks (Satish, 2026-08-29). Work sometimes moves before
+ *  It warns, it never blocks (2026-08-29). Work sometimes moves before
  *  paperwork, and blocking a float would push people back to personal email
  *  where nothing is tracked at all.
  */

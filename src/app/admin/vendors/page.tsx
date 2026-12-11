@@ -4,7 +4,7 @@
  *
  *  Vendors used to sit under Sales next to clients and leads, which is a
  *  category error: a vendor is a sourcing channel feeding requirements, not a
- *  sales account (Satish, 2026-08-28). This page is built around the questions
+ *  sales account (2026-08-28). This page is built around the questions
  *  a recruiter actually asks — who can I float this to, who responds, who is
  *  missing a contact — rather than being a generic company grid.
  */

@@ -163,7 +163,7 @@ function ScreenInner() {
   const [preMicBars, setPreMicBars] = useState(0);      // 0..5 live level
   const [preMicOk, setPreMicOk] = useState(false);
   // Phones and tablets: the browser often hands us a working-but-silent mic
-  // track (LEJC, 2026-11-16). Warn before they join; a laptop/PC is the ask.
+  // track (field report, 2026-11-16). Warn before they join; a laptop/PC is the ask.
   const [onMobile, setOnMobile] = useState(false);
   useEffect(() => {
     const ua = navigator.userAgent || "";

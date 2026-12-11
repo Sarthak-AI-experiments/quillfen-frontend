@@ -5,7 +5,7 @@
  *  The shared company drawer carries client machinery a vendor never needs —
  *  Segment/Industry, sales contacts, Account 360, Leads/Opportunities — behind
  *  company_type conditionals. Every vendor change meant adding another branch,
- *  and two bugs already escaped that way (Satish, 2026-08-28). Vendors get
+ *  and two bugs already escaped that way (2026-08-28). Vendors get
  *  their own surface: identity, who to reach, and the escalation ladder.
  *
  *  Vendors still live in the `companies` table (company_type='vendor'), so the
@@ -113,7 +113,7 @@ export function VendorDrawer({ vendorId, onClose, onSaved, focusEmail, onFloat }
     return () => clearTimeout(id);
   }, [open, focusEmail, vendor]);
 
-  // Edits autosave, like every sibling drawer (Satish, 2026-08-28) — a Save
+  // Edits autosave, like every sibling drawer (2026-08-28) — a Save
   // button here meant vendors behaved differently from clients and leads.
   const doSave = useCallback(async (payload: Record<string, unknown>) => {
     if (!vendorId || isNew) return;
@@ -178,7 +178,7 @@ export function VendorDrawer({ vendorId, onClose, onSaved, focusEmail, onFloat }
           reach them on the right. The ladder then spans the full width below,
           because its rows carry three fields each and were cramped at half. */}
       {/* Full-width name, then the six attributes as two rows of three
-          (Satish, 2026-08-29). The old two-column split squeezed six fields
+          (2026-08-29). The old two-column split squeezed six fields
           into half the drawer while the right half held four contact fields —
           neither side read well at 50%. */}
       <Form.Item name="name" label="Vendor name" rules={[{ required: true }]}>
@@ -330,7 +330,7 @@ export function VendorDrawer({ vendorId, onClose, onSaved, focusEmail, onFloat }
     <Drawer
       open={open}
       onClose={handleClose}
-      // Half the window (Satish, 2026-08-28), clamped: min keeps the two-up
+      // Half the window (2026-08-28), clamped: min keeps the two-up
       // fields workable, max stops inputs stretching to unreadable widths.
       width="50%"
       styles={{ wrapper: { minWidth: 560, maxWidth: 1100 } }}

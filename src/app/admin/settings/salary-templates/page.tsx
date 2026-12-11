@@ -2,7 +2,7 @@
 
 /**
  * Settings → Salary templates. The Zoho-Payroll-style configuration behind
- * offer letters (Satish 2026-09-16): a components master (how each line is
+ * offer letters (2026-09-16): a components master (how each line is
  * computed), per-entity templates that compose them, and the entity rows
  * themselves (letterhead facts and defaults). A live "try a CTC" panel shows
  * the annexure a template produces before anyone issues a letter.

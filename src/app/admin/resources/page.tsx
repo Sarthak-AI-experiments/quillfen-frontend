@@ -580,7 +580,7 @@ function ProfileDrawer({ id, onClose, onChanged }: {
 
 /** One entity: a person created here IS a resource. Training is the default
  *  door; unticking it parks them in the Pool until someone picks them up. */
-/** The missing edit surface (Satish, 2026-09-01): every person field —
+/** The missing edit surface (2026-09-01): every person field —
  *  email included — edits here and autosaves. Same PATCH the Bench Sheet
  *  uses, so the sheet, the roster and Talent all see the change at once. */
 function PersonDetails({ p, onSaved }: { p: ResourceProfile; onSaved: () => void }) {

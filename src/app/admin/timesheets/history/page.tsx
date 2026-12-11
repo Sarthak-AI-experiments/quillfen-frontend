@@ -57,7 +57,7 @@ export default function MyTimesheetHistoryPage() {
 
   return (
     <div>
-      {/* No page H1 (Satish, 2026-08-28) — the header pill names the page and
+      {/* No page H1 (2026-08-28) — the header pill names the page and
           the All/Edits/Decisions chips say what it holds. */}
       <div className="p-4 md:p-6 max-w-3xl">
         <div className="mb-3">

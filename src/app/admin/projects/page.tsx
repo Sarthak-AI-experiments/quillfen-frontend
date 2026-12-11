@@ -41,7 +41,7 @@ export default function ProjectsPage() {
 
   return (
     <div className={PAGE_SHELL}>
-      {/* No page H1 (Satish, 2026-08-28): the header pill names the page and
+      {/* No page H1 (2026-08-28): the header pill names the page and
           New project rides the table card's own header. */}
       <Card
         title={<span className="text-sm font-medium text-ink-2">Track work, assign members, log time against them.</span>}

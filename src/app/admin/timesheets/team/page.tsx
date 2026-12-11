@@ -242,7 +242,7 @@ function TeamTimesheetsInner() {
   function requestDecide(action: DecideAction, ids: string[]) {
     if (!ids.length) return;
     if (action === "approve") {
-      // Review-first (Satish, 2026-08-30): approval only happens inside the
+      // Review-first (2026-08-30): approval only happens inside the
       // review drawer — opening it means the reviewer actually looked at the
       // week, so the drawer's Approve stays confirm-free. This branch guards
       // any future caller that tries to approve from a list again.
@@ -279,7 +279,7 @@ function TeamTimesheetsInner() {
 
   return (
     <div>
-      {/* No page H1 (Satish, 2026-08-28): the header pill names the page. The
+      {/* No page H1 (2026-08-28): the header pill names the page. The
           "waiting on you" count moved onto the Review queue tab it counts, and
           Export CSV rides the right edge of the filter row. */}
       {tab !== "daily" && (
@@ -414,12 +414,12 @@ function TeamTimesheetsInner() {
             </div>
             {/* Grouped so a manager chases one team at a time — a single
                 blanket "Remind all" over 20 names is nobody's follow-up
-                (Satish, 2026-08-30). */}
+                (2026-08-30). */}
             <div className="space-y-1.5">
               {missingGroups.map(([group, people]) => (
                 // Label · wrapping names · Remind pinned RIGHT — the button
                 // used to trail the last tag and land at a different x on
-                // every row (Satish, 2026-08-31).
+                // every row (2026-08-31).
                 <div key={group} className="flex items-start gap-3">
                   <span className="text-[11px] uppercase tracking-wide text-amber-800/70 dark:text-amber-200 dark:text-amber-200/70 font-semibold w-[130px] shrink-0 pt-1">
                     {group}
@@ -485,7 +485,7 @@ function TeamTimesheetsInner() {
             expandable={{
               // The expanded row IS a review: the whole week — hours, note
               // excerpts, leave/holiday context — renders before the quick
-              // Approve exists to click (review-first, Satish 2026-08-30).
+              // Approve exists to click (review-first, 2026-08-30).
               expandedRowRender: (r) => (
                 <WeekExpand
                   ts={r}
@@ -1008,7 +1008,7 @@ function ReviewDrawer({
           onKeyDown={onDrawerKeyDown}
         >
           {/* Decisions — at the top, sticky: the whole review scrolls under
-              the verdict buttons instead of hiding them below it (Satish). */}
+              the verdict buttons instead of hiding them below it. */}
           <div className="sticky -top-0.5 z-10 -mx-1 px-1 py-2 bg-surface/95 backdrop-blur border-b border-line flex flex-wrap items-center gap-2">
             {canDecide && ts.status === "submitted" ? (
               <>

@@ -2,7 +2,7 @@
 
 /**
  * Public view-only screening report (share-link token, no login) — the
- * CLIENT EDITION (Satish 2026-09-16). The reader is a hiring manager at the
+ * CLIENT EDITION (2026-09-16). The reader is a hiring manager at the
  * client. They get: the verdict in words, requirement coverage, strengths /
  * concerns / next-round probes, skills observed, communication in words,
  * ONE integrity sentence, the recording and the transcript (click a question

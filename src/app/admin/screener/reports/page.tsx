@@ -6,7 +6,7 @@
  * Every number is a door: the funnel tiles, scorecard rows and role rows all
  * filter the register underneath. Financials are deliberately absent (they
  * live in another app); the API's CSV export exists but has no button here
- * (Satish 2026-09-15: "export csv removed").
+ * (2026-09-15: "export csv removed").
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -249,7 +249,7 @@ export default function ScreenerReportsPage() {
       <PageHeader
         filters={
           <>
-            {/* one compact control instead of six buttons — the row must stay on one line (Satish 2026-09-16) */}
+            {/* one compact control instead of six buttons — the row must stay on one line (2026-09-16) */}
             <Select value={range} className="!w-[150px]" onChange={(v) => { const r = v as Range; if (r === "custom" && !custom) setCustom([dayjs().subtract(6, "day"), dayjs()]); setRange(r); }}
               options={[{ label: "Today", value: "today" }, { label: "Last 7 days", value: "7d" }, { label: "Last 4 weeks", value: "28d" }, { label: "This month", value: "month" }, { label: "All time", value: "all" }, { label: "Custom", value: "custom" }]} />
             <Tooltip title={range === "today" ? "Interviews scheduled or started today" : "Invites created in this window — pick dates to switch to Custom"}>
