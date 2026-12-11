@@ -145,9 +145,3 @@ The voice interview needs a secure context (`https://` or `localhost`) for
 microphone and camera access.
 
 ---
-
-## White-labelling
-
-Ships with the placeholder brand **Acme One** on `example.com`.
-`python3 scripts/rebrand.py --help` swaps the names. See [BRANDING.md](BRANDING.md)
-for the logo, icon and colour files to replace.
